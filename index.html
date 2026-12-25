@@ -1,0 +1,241 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#2864df"><link rel="manifest" href="manifest.webmanifest">
+<title>Gurukrupa Auto Garage</title>
+<style>
+:root{--blue:#2864df;--blue2:#4d83f2;--bg:#f6f8fc;--card:#fff;--ink:#171b24;--muted:#8a909b;--line:#e8ebf1;--green:#20a66a;--orange:#f19a3e;--purple:#8d66e8;--shadow:0 5px 16px rgba(25,38,65,.09)}
+*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;background:var(--bg);font-family:system-ui,Arial,sans-serif;color:var(--ink);padding-bottom:88px}
+header{background:var(--bg);color:var(--ink);padding:24px 18px 10px;max-width:850px;margin:auto;border:0}header .headrow{display:flex;align-items:center;justify-content:space-between;gap:14px}header .greet{font-size:15px;color:var(--muted);margin:0 0 6px}header h1{font-size:clamp(23px,6vw,30px);line-height:1.2;margin:0;font-weight:850;letter-spacing:-.5px;color:#111827}header .subtitle{margin:6px 0 0;color:var(--muted);font-size:13px}header .head-actions{display:flex;align-items:center;gap:10px}header .round-action{width:48px;height:48px;border:0;border-radius:50%;background:#fff;box-shadow:var(--shadow);color:#252b36;font-size:20px}header .avatar{width:48px;height:48px;border:0;border-radius:50%;background:var(--blue);color:#fff;font-weight:800;font-size:19px;box-shadow:var(--shadow)}
+nav{position:fixed;z-index:10;bottom:0;left:0;right:0;display:flex;justify-content:space-around;gap:0;padding:8px 3px max(8px,env(safe-area-inset-bottom));background:#fffffffa;border-top:1px solid #e5e8ee;box-shadow:0 -4px 18px rgba(20,30,50,.04);backdrop-filter:blur(14px)}nav button{flex:1;min-width:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px;border:0;border-radius:13px;padding:5px 1px;background:transparent;color:#9a9da5;font-size:11px;font-weight:650;white-space:nowrap}nav button svg{width:24px;height:24px;stroke:currentColor;fill:none;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}nav button.active{color:var(--blue);background:transparent}
+main{padding:8px 16px 24px;max-width:850px;margin:auto}.panel{display:none}.panel.active{display:block}.card{background:var(--card);border:1px solid #edf0f5;border-radius:24px;padding:18px;margin:0 0 15px;box-shadow:var(--shadow)}
+h2{font-size:20px;margin:0 0 15px;color:#171b24;font-weight:800}h3{font-size:15px;margin:22px 0 10px;color:#404856}.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+label{display:block;font-size:13px;color:#626b79;margin:9px 0 5px;font-weight:650}input,select,textarea{width:100%;padding:12px 13px;border:1px solid #dfe4ec;border-radius:13px;font:inherit;background:#fbfcff;color:#17202e;outline:none}input:focus,select:focus,textarea:focus{border-color:var(--blue);box-shadow:0 0 0 3px #2864df18}textarea{min-height:78px}
+button.primary,.action{border:0;background:linear-gradient(120deg,var(--blue),var(--blue2));color:white;padding:13px 17px;border-radius:14px;font-weight:750;box-shadow:0 5px 14px #2864df28}button.secondary{border:1px solid #dce4f4;background:#f5f8ff;padding:11px 14px;border-radius:13px;color:var(--blue);font-weight:700}button.danger{background:#a63232;color:#fff;border:0;border-radius:9px;padding:9px}
+.row{display:flex;align-items:center;justify-content:space-between;gap:10px}.muted{color:var(--muted);font-size:12px}.checkrow{display:flex;align-items:center;gap:9px;padding:10px 11px;border:1px solid #e7ebf1;border-radius:12px;background:#fbfcff}.checkrow input{width:19px;height:19px;accent-color:var(--blue)}
+.partrow{display:grid;grid-template-columns:1fr 58px 82px 32px;gap:6px;align-items:center;margin:9px 0}.partrow input{padding:10px 7px;min-width:0;font-size:13px}.partrow button{padding:8px}.total{font-size:25px;font-weight:850;color:var(--blue)}
+.bill{border:1px solid #dfe5ee;padding:18px;border-radius:15px;background:#fff;color:#18231e}.listitem{padding:14px 2px;border-bottom:1px solid #e9edf3}.pill{font-size:11px;background:#eaf1ff;color:#245ac5;padding:5px 9px;border-radius:20px}footer{text-align:center;padding:22px;color:#8b929d;font-size:11px}
+.quick-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin:8px 0 17px}.quick-card{min-height:82px;display:flex;align-items:center;gap:12px;padding:14px;background:#fff;border:1px solid #edf0f5;border-radius:22px;box-shadow:var(--shadow);color:#171b24;font-weight:750;text-align:left;font-size:15px}.quick-icon{width:48px;height:48px;flex:0 0 48px;border-radius:16px;display:grid;place-items:center;color:white;font-size:23px}.qi-blue{background:linear-gradient(145deg,#72a7ff,#2864df)}.qi-purple{background:linear-gradient(145deg,#b59af9,#8258df)}.qi-green{background:linear-gradient(145deg,#69d7a4,#1ba66c)}.qi-orange{background:linear-gradient(145deg,#ffbd76,#ed852c)}.quick-arrow{margin-left:auto;color:#9aa1ad;font-size:22px}
+.metrics{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin:0 0 16px}.metric{background:white;border:1px solid #edf0f5;border-radius:23px;padding:17px;box-shadow:var(--shadow);min-height:126px}.metric .metric-label{font-size:12px;color:var(--muted);text-transform:uppercase;letter-spacing:.3px}.metric .metric-value{font-size:27px;font-weight:850;margin-top:8px;letter-spacing:-.5px}.metric .metric-note{font-size:12px;color:var(--green);margin-top:6px}.metric-icon{width:38px;height:38px;display:grid;place-items:center;border-radius:13px;margin-bottom:10px;font-size:17px}.mi-green{background:#e6f7ef;color:#29a56a}.mi-orange{background:#fff0e2;color:#df8b39}
+.wide-action{display:flex;align-items:center;gap:12px;width:100%;padding:14px 16px;margin:0 0 17px;border:1px solid #f4e6d6;border-radius:22px;background:linear-gradient(100deg,#fff2e5,#fffaf5);box-shadow:var(--shadow);text-align:left;color:#272b34;font-weight:750}.wide-action .count{margin-left:auto;border-radius:99px;background:#ffead7;padding:7px 11px;color:#db8431}.section-title{display:flex;align-items:center;justify-content:space-between;gap:10px;margin:17px 4px 12px}.section-title h2{margin:0}.text-link{border:0;background:transparent;color:var(--blue);font-weight:750;font-size:14px;padding:6px}
+.stats-strip{display:grid;grid-template-columns:repeat(3,1fr);background:white;border:1px solid #edf0f5;border-radius:23px;box-shadow:var(--shadow);padding:17px 8px;margin:0 0 17px}.stat{text-align:center;border-right:1px solid #e8ebf1}.stat:last-child{border:0}.stat b{display:block;font-size:25px}.stat span{color:var(--muted);font-size:12px}
+.recent-card{padding:5px 16px}.recent-row{display:flex;align-items:center;gap:12px;padding:14px 0;border-bottom:1px solid #eceff4}.recent-row:last-child{border-bottom:0}.bike-icon{width:48px;height:48px;border-radius:16px;display:grid;place-items:center;background:#edf3ff;color:var(--blue);font-size:23px;flex:0 0 48px}.recent-main{min-width:0;flex:1}.recent-name{font-size:15px;font-weight:750;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.recent-sub{font-size:12px;color:var(--muted);margin-top:4px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.recent-right{text-align:right;white-space:nowrap}.recent-amount{font-size:16px;font-weight:800}.recent-id{font-size:11px;color:var(--muted);margin-top:4px}
+.week-card{padding:18px}.week-total{font-size:24px;font-weight:850}.week-chart{height:118px;display:flex;align-items:flex-end;justify-content:space-between;gap:9px;margin:16px 0 8px}.week-day{flex:1;display:flex;flex-direction:column;align-items:center;justify-content:flex-end;gap:7px;height:100%}.week-bar{width:100%;max-width:44px;min-height:4px;border-radius:8px 8px 2px 2px;background:#b8cdf9}.week-bar.today{background:var(--blue)}.week-label{font-size:11px;color:var(--muted)}.week-label.today{color:var(--blue);font-weight:800}.week-foot{border-top:1px solid #e9edf2;padding-top:15px;display:grid;grid-template-columns:1fr 1fr}.week-foot>div+div{border-left:1px solid #e9edf2;padding-left:18px}.week-foot span{display:block;color:var(--muted);font-size:12px}.week-foot b{display:block;margin-top:4px;font-size:18px}
+.alert-strip{display:flex;align-items:center;gap:11px;background:#e8f7ef;border-radius:20px;padding:16px;color:#35644c;font-size:13px}.alert-check{width:30px;height:30px;display:grid;place-items:center;background:#1fa768;color:white;border-radius:50%;font-weight:900;flex:0 0 30px}
+@media(min-width:700px){main{padding-top:18px}.grid{grid-template-columns:repeat(3,minmax(0,1fr))}.grid.two{grid-template-columns:repeat(2,minmax(0,1fr))}.grid.three{grid-template-columns:repeat(3,1fr)}header{padding-top:30px}.quick-grid{max-width:700px}}
+@media(max-width:380px){main{padding-left:12px;padding-right:12px}.card{padding:15px}.quick-card{font-size:13px;padding:11px;gap:9px}.quick-icon{width:42px;height:42px;flex-basis:42px}.metric{padding:14px}.metric .metric-value{font-size:23px}}
+@media print{header,nav,.noprint,footer{display:none!important}body{background:#fff;padding:0}.panel{display:none!important}#billPrint{display:block!important}.card{box-shadow:none;border:0}}
+
+.checkrow{min-height:48px;cursor:pointer;color:#303846;font-size:13px;font-weight:650;transition:border-color .15s,background .15s}
+.checkrow:has(input:checked){border-color:#9bd9bd;background:#f0fbf5;color:#176b46}
+.checkrow input{width:20px;height:20px;flex:0 0 20px;margin:0;accent-color:#1fa66a}
+.invoice-shell{width:100%;max-width:760px;margin:0 auto;background:#fff;color:#202938;padding:24px 22px 18px;border:1px solid #e7ebf2;border-radius:12px;font-family:Arial,Helvetica,sans-serif;font-size:12px;line-height:1.45}
+.invoice-top{display:flex;justify-content:space-between;align-items:flex-start;gap:18px;padding-bottom:17px;border-bottom:3px solid #4b8be8}
+.invoice-brand{display:flex;align-items:center;gap:12px;min-width:0}
+.invoice-logo{width:48px;height:48px;flex:0 0 48px;display:grid;place-items:center;border-radius:7px;background:linear-gradient(145deg,#5795f6,#2864df);color:white;font-size:23px;font-weight:800;object-fit:contain}.invoice-logo-img{width:48px;height:48px;flex:0 0 48px;object-fit:contain;border-radius:7px;background:#fff;border:1px solid #e5eaf2}
+.invoice-brand-name{font-size:17px;font-weight:800;color:#192334;margin:0 0 3px}
+.invoice-meta{font-size:10px;color:#778293;overflow-wrap:anywhere}
+.invoice-title{text-align:right;flex:0 0 auto}
+.invoice-title h2{font-size:23px;letter-spacing:.5px;margin:0 0 3px;color:#1d2938}
+.invoice-number{font-size:11px;color:#3777d5;font-weight:750}
+.invoice-status{display:inline-block;margin-top:5px;border-radius:5px;padding:3px 8px;background:#e2f8ec;color:#16814f;font-size:9px;font-weight:800;text-transform:uppercase}
+.invoice-status.unpaid{background:#fff0e3;color:#b56a1b}.invoice-status.partial{background:#fff6d9;color:#966c12}
+.invoice-info-grid{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin:14px 0 16px}
+.invoice-info-card{border:1px solid #e1e6ed;border-radius:7px;background:#fbfcfe;padding:12px 13px;min-height:95px}
+.invoice-section-label{font-size:9px;color:#4c82ce;font-weight:800;letter-spacing:.8px;text-transform:uppercase;margin:0 0 9px}
+.invoice-info-line{display:grid;grid-template-columns:88px 1fr;gap:6px;margin:5px 0;font-size:11px}
+.invoice-info-line span{color:#7b8491}.invoice-info-line b{color:#242e3c;font-weight:700;overflow-wrap:anywhere}
+.invoice-subhead{font-size:10px;text-transform:uppercase;font-weight:800;letter-spacing:.8px;color:#505b6b;margin:13px 0 7px}
+.invoice-table{width:100%;border-collapse:collapse;table-layout:auto;font-size:10.5px}
+.invoice-table thead th{background:#202a39;color:#fff;padding:9px 7px;text-align:left;font-size:9px;letter-spacing:.5px;text-transform:uppercase}
+.invoice-table thead th:first-child{border-radius:5px 0 0 5px;width:22px}.invoice-table thead th:nth-child(3){width:40px;text-align:center}.invoice-table thead th:nth-child(4){width:60px;text-align:right}.invoice-table thead th:nth-child(5){width:35px;text-align:center}.invoice-table thead th:last-child{width:72px;text-align:right;border-radius:0 5px 5px 0}
+.invoice-table td{padding:8px 7px;border-bottom:1px solid #e8ebf0;color:#303a49;overflow-wrap:anywhere}
+.invoice-table tbody tr:nth-child(even){background:#f6f8fb}.invoice-table td:nth-child(3),.invoice-table td:nth-child(5){text-align:center}.invoice-table td:nth-child(4),.invoice-table td:last-child{text-align:right;font-variant-numeric:tabular-nums}
+.invoice-table tfoot td{background:#f0f2f5;font-weight:800;border:0;padding:9px 7px}
+.invoice-summary-wrap{display:flex;justify-content:flex-end;margin:12px 0}
+.invoice-summary{width:min(100%,280px);border:1px solid #e2e7ee;border-radius:6px;overflow:hidden}
+.invoice-summary-row{display:flex;justify-content:space-between;gap:10px;padding:8px 10px;color:#667080;font-size:10px;border-bottom:1px solid #edf0f4}
+.invoice-summary-row b{color:#202a39;font-variant-numeric:tabular-nums}
+.invoice-summary-row.grand{background:#202a39;color:#fff;font-size:12px;border:0}.invoice-summary-row.grand b{color:#fff;font-size:15px}
+.invoice-words{border:1px solid #c7ddfb;background:#f1f7ff;border-radius:5px;padding:9px 11px;margin:12px 0;color:#356cb2;font-size:10px}
+.invoice-payment-grid{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin:12px 0}
+.invoice-payment{border-radius:6px;padding:10px 12px;border:1px solid #a6e6cb;background:#e2fbef;color:#18734b}
+.invoice-payment.due{border-color:#f2d77d;background:#fff6d8;color:#956516}
+.invoice-payment small{display:block;font-size:9px;font-weight:800;letter-spacing:.6px;text-transform:uppercase;margin-bottom:4px}
+.invoice-payment b{font-size:17px;font-variant-numeric:tabular-nums}
+.invoice-checks{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:7px 12px;margin:8px 0 12px}
+.invoice-check{display:flex;align-items:center;gap:7px;font-size:10px;color:#344153;padding:5px 7px;border:1px solid #e3eee7;border-radius:5px;background:#f5fbf7}
+.invoice-check-mark{width:15px;height:15px;border-radius:4px;background:#1caa69;color:white;display:grid;place-items:center;font-size:10px;font-weight:900;flex:0 0 15px}
+.invoice-notes{border:1px solid #e5e9ef;border-radius:5px;padding:9px 10px;margin:10px 0;font-size:10px;color:#4f5b6b;white-space:pre-wrap}
+.invoice-terms{border-top:1px solid #e8ebf0;margin-top:14px;padding-top:10px;color:#7c8592;font-size:9px}
+.invoice-thanks{text-align:center;border-top:1px solid #edf0f3;margin-top:12px;padding-top:12px;color:#303a49;font-size:12px;font-weight:800}
+.invoice-thanks small{display:block;color:#828b98;font-size:9px;font-weight:400;margin-top:3px}
+.invoice-actions{display:flex;gap:10px;flex-wrap:wrap;justify-content:center;margin-top:14px}
+@media(max-width:480px){.invoice-shell{padding:16px 12px}.invoice-brand-name{font-size:14px}.invoice-logo{width:40px;height:40px;flex-basis:40px}.invoice-title h2{font-size:19px}.invoice-info-line{grid-template-columns:62px 1fr}.invoice-payment b{font-size:15px}.invoice-table{font-size:9px}.invoice-table td{padding:7px 4px}.invoice-table thead th{padding:8px 4px}.invoice-checks{grid-template-columns:1fr 1fr}}
+@media print{.invoice-shell{max-width:none;border:0;border-radius:0;padding:0;box-shadow:none}.invoice-actions{display:none!important}}
+
+</style>
+</head>
+<body>
+<header>
+ <div class="headrow">
+  <div><p class="greet" id="greeting">Good morning</p><h1>Gurukrupa Auto Garage</h1><p class="subtitle">GURU KRUPA AUTO GARAGE</p></div>
+  <div class="head-actions"><button class="round-action" aria-label="Reminders" onclick="showTab('reminders')"><svg viewBox="0 0 24 24" width="21" height="21" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M18 8a6 6 0 0 0-12 0c0 7-3 7-3 9h18c0-2-3-2-3-9"/><path d="M10 21h4"/></svg></button><button class="avatar" aria-label="Settings" onclick="showTab('settings')">G</button></div>
+ </div>
+</header>
+<nav id="nav">
+<button class="active" data-tab="home"><svg viewBox="0 0 24 24"><path d="m3 10 9-7 9 7"/><path d="M5 9v12h5v-7h4v7h5V9"/></svg><span>Home</span></button>
+<button data-tab="history"><svg viewBox="0 0 24 24"><path d="M7 3h10l4 4v14H7z"/><path d="M17 3v5h5M10 13h8M10 17h8"/><path d="M3 7v14h4"/></svg><span>Bills</span></button>
+<button data-tab="customers"><svg viewBox="0 0 24 24"><path d="M16 20v-1.5a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4V20"/><circle cx="9" cy="7" r="4"/><path d="M20 20v-1.5a4 4 0 0 0-3-3.87M16 3.2a4 4 0 0 1 0 7.6"/></svg><span>Customers</span></button>
+<button data-tab="parts"><svg viewBox="0 0 24 24"><path d="m12 3 9 5v8l-9 5-9-5V8z"/><path d="m3.5 8.5 8.5 5 8.5-5M12 13.5V21M8 5.2l9 5"/></svg><span>Inventory</span></button>
+<button data-tab="reports"><svg viewBox="0 0 24 24"><path d="M3 3v18h18"/><path d="M7 15h3v4H7zM13 9h3v10h-3zM19 5h2v14h-2z"/></svg><span>Reports</span></button>
+</nav>
+<main>
+<section id="home" class="panel active">
+ <div class="quick-grid">
+  <button class="quick-card" onclick="showTab('new')"><span class="quick-icon qi-blue">▤</span><span>New Bill</span><span class="quick-arrow">›</span></button>
+  <button class="quick-card" onclick="showTab('history')"><span class="quick-icon qi-purple">▣</span><span>Bills History</span><span class="quick-arrow">›</span></button>
+  <button class="quick-card" onclick="showTab('customers')"><span class="quick-icon qi-green">♙</span><span>Customer List</span><span class="quick-arrow">›</span></button>
+  <button class="quick-card" onclick="showTab('reminders')"><span class="quick-icon qi-orange">▤</span><span>Service Reminders</span><span class="quick-arrow">›</span></button>
+ </div>
+ <div class="metrics">
+  <div class="metric"><div class="metric-icon mi-green">↗</div><div class="metric-label">Today's Revenue</div><div class="metric-value" id="todayRevenue">₹0.00</div><div class="metric-note" id="todayRevenueNote">Received today</div></div>
+  <div class="metric"><div class="metric-icon mi-orange">◷</div><div class="metric-label">Pending Bills</div><div class="metric-value" id="pendingBills">0</div><div class="metric-note" style="color:var(--muted)" id="pendingAmount">₹0 outstanding</div></div>
+ </div>
+ <button class="wide-action" onclick="showTab('reminders')"><span class="quick-icon qi-orange" style="width:42px;height:42px;flex-basis:42px">▤</span><span>Service Reminders</span><span class="count" id="reminderCount">0</span><span class="quick-arrow">›</span></button>
+ <div class="card week-card"><div class="row"><div><b style="font-size:17px">This week</b><div class="muted" style="margin-top:5px">Last 7 days revenue received</div></div><div class="week-total" id="weekRevenue">₹0.00</div></div><div class="week-chart" id="weekChart"></div><div class="week-foot"><div><span>Average</span><b id="weekAverage">₹0.00</b></div><div><span>Best</span><b id="weekBest">₹0.00</b></div></div></div>
+ <div class="stats-strip"><div class="stat"><b id="customerCount">0</b><span>Customers</span></div><div class="stat"><b id="partCount">0</b><span>Items</span></div><div class="stat"><b id="billCount">0</b><span>Bills</span></div></div>
+ <div class="section-title"><h2>Recent bills</h2><button class="text-link" onclick="showTab('history')">See all</button></div>
+ <div class="card recent-card" id="recentBills"></div>
+ <div class="alert-strip" id="homeStatus"><span class="alert-check">✓</span><span>All caught up — no pending reminders.</span></div>
+</section>
+<section id="new" class="panel">
+<div class="card">
+<h2>New Service Invoice</h2>
+<div class="grid">
+<div><label>Invoice Date</label><input id="billDate" type="date"></div>
+<div><label>Customer Name</label><input id="custName" placeholder="Enter customer name"></div>
+<div><label>Mobile Number</label><input id="custPhone" inputmode="tel" placeholder="Enter mobile number"></div>
+<div><label>Bike Model</label><input id="bikeModel" placeholder="e.g. Splendor Plus"></div>
+<div><label>Bike Name</label><input id="bikeName" placeholder="Enter bike name"></div>
+<div><label>Registration Number</label><input id="bikeNo" placeholder="GJ 05 AB 1234"></div>
+<div><label>Bike Color</label><input id="bikeColor" placeholder="e.g. Black"></div>
+<div><label>Odometer Reading (KM)</label><input id="odo" type="number" min="0" placeholder="Current KM"></div>
+</div>
+<h3>Inspection Checklist — Tick Each Item That Is OK</h3><div id="checks" class="grid"></div>
+<h3>Spare Parts</h3>
+<div class="row"><input id="partSearch" placeholder="Search spare parts..." oninput="renderPartOptions()"><button class="secondary" onclick="addPartRow()">+ Add Part</button></div>
+<div id="partRows"></div>
+<div class="grid">
+<div><label>Labour Charge (₹)</label><input id="labour" type="number" min="0" value="0"></div>
+<div><label>Discount Type</label><select id="discountType"><option value="rs">Fixed Amount (₹)</option><option value="pct">Percentage (%)</option></select></div>
+<div><label>Discount</label><input id="discount" type="number" min="0" value="0"></div>
+<div><label>Grand Total</label><div class="total" id="grandTotal">₹0</div></div>
+<div><label>Amount Paid (₹)</label><input id="paid" type="number" min="0" value="0"></div>
+<div><label>Payment Status</label><select id="paymentStatus"><option>Unpaid</option><option>Partial</option><option>Paid</option></select></div>
+</div>
+<h3>Next Service Reminder</h3>
+<div class="grid">
+<div><label>Reminder Interval</label><select id="reminderPeriod"><option value="">Not Set</option><option value="1">After 1 Month</option><option value="2">After 2 Months</option><option value="3">After 3 Months</option><option value="custom">Choose Date</option></select></div>
+<div><label>Next Service Date</label><input id="nextDate" type="date"></div>
+<div><label>Next Service KM (Optional)</label><input id="nextKm" type="number" min="0" placeholder="e.g. 12000"></div>
+</div>
+<label>Repair Details / Notes</label><textarea id="notes" placeholder="Describe the work completed or parts replaced"></textarea>
+<div class="row noprint" style="margin-top:14px"><button class="primary" onclick="saveBill()">Save Invoice</button><button class="secondary" onclick="clearForm()">Clear Form</button></div>
+</div>
+<div class="card" id="billPrint" style="display:none"></div>
+</section>
+
+<section id="history" class="panel">
+<div class="card"><h2>All Bills & Service History</h2><input id="historySearch" placeholder="Search by name, mobile or registration number" oninput="renderHistory()"><div id="historyList"></div></div>
+</section>
+
+<section id="customers" class="panel"><div class="card"><h2>Customers</h2><input id="customerSearch" placeholder="Search name / mobile / bike number" oninput="renderCustomers()"><div id="customerList"></div><button class="primary" style="margin-top:14px" onclick="showTab('new')">＋ Add Customer / New Bill</button></div></section>
+
+<section id="parts" class="panel">
+<div class="card"><h2>Spare Parts Inventory</h2><p class="muted">Save part names here. Enter the price and quantity separately on each invoice.</p>
+<div class="grid"><div><label>Part Name</label><input id="newPartName" placeholder="e.g. Spark Plug"></div><div><label>Optional Note</label><input id="newPartNote" placeholder="Brand / Model"></div></div><button class="primary" style="margin-top:10px" onclick="savePart()">Add Part</button><div id="partsList"></div></div>
+</section>
+
+<section id="reminders" class="panel"><div class="card"><h2>Service Reminders</h2><p class="muted">Review reminders by date or odometer reading. Notification permission may be required on your phone.</p><button class="secondary" onclick="enableNotifications()">Enable Notifications</button><div id="reminderList"></div></div></section>
+<section id="reports" class="panel"><div class="card"><h2>Monthly Report</h2><label>Month</label><input type="month" id="reportMonth" onchange="renderReport()"><div id="reportData"></div></div></section>
+<section id="settings" class="panel"><div class="card"><h2>Garage Details</h2>
+<label>Garage Logo</label><input id="garageLogoFile" type="file" accept="image/*" onchange="previewGarageLogo(event)"><div class="row" style="align-items:center;margin:8px 0 14px"><img id="garageLogoPreview" alt="Garage logo preview" style="width:76px;height:76px;object-fit:contain;border:1px solid #e2e7ef;border-radius:10px;background:#fff;display:none"><button class="secondary" type="button" onclick="removeGarageLogo()">Remove Logo</button></div><p class="muted">Choose a PNG or JPG logo. It will appear in the app invoice and PDF.</p>
+<label>Garage Name</label><input id="garageName" value="Gurukrupa Auto Garage">
+<label>Garage Mobile Number</label><input id="garagePhone" placeholder="Enter garage mobile number">
+<label>Gmail</label><input id="garageEmail" value="gurukrupaauto026@gmail.com">
+<label>Instagram ID</label><input id="garageInstagram" placeholder="Instagram ID">
+<label>Garage Address</label><textarea id="garageAddress">Shop No. 6, Opposite BRTS, Near White House Society, SMC Community Hall, Valabhachariya Road, Hirabag, Surat, Gujarat, India</textarea>
+<button class="primary" onclick="saveSettings()">Save Settings</button><p class="muted">Garage name, logo, phone, Gmail, Instagram and address can be changed here anytime. Data is stored on this phone only. Back up your data before changing or resetting your phone.</p>
+</div></section>
+</main><footer>Gurukrupa Auto Garage · Service & Billing</footer>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/html2pdf.js/0.10.1/html2pdf.bundle.min.js"></script>
+<script>
+const CHECKS=["Spark Plug Check","Wheel Check","Brake Check","Air Filter Check","Oil Filter Check","Engine Oil Check","Chain Check","Clutch Check","Battery Check","Headlight Check","Indicator Check","Horn Check","Tyre Check","Suspension Check","Throttle Check"];
+const DEFAULT_PARTS=["Engine Oil","Oil Filter","Air Filter","Spark Plug","Brake Shoe","Brake Pad","Clutch Plate","Clutch Cable","Accelerator Cable","Chain Sprocket Kit","Battery","Headlight Bulb","Indicator","Wheel Bearing","Disc Plate","Tyre","Tube","Side Mirror","Kick Lever","Self Motor"];
+const $=id=>document.getElementById(id);
+let db=JSON.parse(localStorage.getItem("gkag_db")||'{"bills":[],"parts":[]}');
+function persist(){localStorage.setItem("gkag_db",JSON.stringify(db))}
+function showTab(id){
+ const navId=["new","settings","reminders"].includes(id)?"home":id;
+ document.querySelectorAll("#nav button").forEach(x=>x.classList.toggle("active",x.dataset.tab===navId));
+ document.querySelectorAll(".panel").forEach(x=>x.classList.toggle("active",x.id===id));
+ if(id==="home")renderHome();if(id==="history")renderHistory();if(id==="customers")renderCustomers();if(id==="parts")renderParts();if(id==="reminders")renderReminders();if(id==="reports")renderReport();
+ window.scrollTo({top:0,behavior:"smooth"});
+}
+function init(){
+ $("billDate").value=new Date().toISOString().slice(0,10);$("reportMonth").value=new Date().toISOString().slice(0,7);
+ $("checks").innerHTML=CHECKS.map(x=>`<label class="checkrow"><input type="checkbox" value="${x}"><span>${x}</span></label>`).join("");
+ document.querySelectorAll("#nav button").forEach(b=>b.onclick=()=>showTab(b.dataset.tab));
+ $("reminderPeriod").addEventListener("change",updateReminderDate);$("billDate").addEventListener("change",updateReminderDate);
+ const hr=new Date().getHours();$("greeting").textContent=hr<12?"Good morning":hr<17?"Good afternoon":"Good evening";
+ renderPartOptions();renderParts();renderReport();loadSettings();renderHome();
+}
+function dateLocal(d){return d.getFullYear()+"-"+String(d.getMonth()+1).padStart(2,"0")+"-"+String(d.getDate()).padStart(2,"0")}
+function updateReminderDate(){const months=Number($("reminderPeriod").value);if(!months)return;const base=new Date($("billDate").value+"T12:00:00");if(Number.isNaN(base.getTime()))return;base.setMonth(base.getMonth()+months);$("nextDate").value=dateLocal(base)}
+function money(n){return "₹"+(Number(n)||0).toLocaleString("en-IN",{minimumFractionDigits:2,maximumFractionDigits:2})}
+function renderHome(){
+ const today=dateLocal(new Date()),todays=db.bills.filter(b=>b.date===today),received=todays.reduce((s,b)=>s+(Number(b.paid)||0),0),pending=db.bills.filter(b=>(Number(b.balance)||0)>0),outstanding=pending.reduce((s,b)=>s+(Number(b.balance)||0),0);
+ const customers=new Map();db.bills.forEach(b=>{let k=b.phone||b.name;if(!customers.has(k))customers.set(k,b)});
+ $("todayRevenue").textContent=money(received);$("todayRevenueNote").textContent=todays.length+" bill(s) today";$("pendingBills").textContent=pending.length;$("pendingAmount").textContent=money(outstanding)+" outstanding";
+ $("customerCount").textContent=customers.size;$("partCount").textContent=db.parts.length+DEFAULT_PARTS.length;$("billCount").textContent=db.bills.length;
+ const days=[];for(let i=6;i>=0;i--){let d=new Date();d.setDate(d.getDate()-i);let iso=dateLocal(d),sum=db.bills.filter(b=>b.date===iso).reduce((a,b)=>a+(Number(b.paid)||0),0);days.push({d,iso,sum})}
+ const max=Math.max(1,...days.map(x=>x.sum)),total=days.reduce((a,x)=>a+x.sum,0),best=Math.max(0,...days.map(x=>x.sum));
+ $("weekRevenue").textContent=money(total);$("weekAverage").textContent=money(total/7);$("weekBest").textContent=money(best);
+ $("weekChart").innerHTML=days.map((x,i)=>`<div class="week-day"><div class="week-bar ${i===6?"today":""}" style="height:${Math.max(4,(x.sum/max)*82)}px" title="${money(x.sum)}"></div><span class="week-label ${i===6?"today":""}">${["Sun","Mon","Tue","Wed","Thu","Fri","Sat"][x.d.getDay()]}</span></div>`).join("");
+ $("recentBills").innerHTML=db.bills.slice(0,5).map(b=>`<div class="recent-row"><div class="bike-icon">♧</div><div class="recent-main"><div class="recent-name">${esc(b.name)}</div><div class="recent-sub">${esc(b.bike)} · ${esc(b.bikeName||b.model||"")}</div></div><div class="recent-right"><div class="recent-amount">${money(b.total)}</div><div class="recent-id">${esc(b.id)}</div></div></div>`).join("")||'<div class="muted" style="padding:16px 2px">No bills yet. Start by creating your first bill.</div>';
+ const reminders=db.bills.filter(b=>b.nextDate||b.nextKm);$("reminderCount").textContent=reminders.length;
+ $("homeStatus").innerHTML=reminders.length?`<span class="alert-check">✓</span><span>${reminders.length} service reminder(s) saved. Open reminders to review them.</span>`:'<span class="alert-check">✓</span><span>All caught up — no service reminders added yet.</span>';
+}
+function renderCustomers(){let q=(($("customerSearch")||{}).value||"").toLowerCase(),map=new Map();db.bills.forEach(b=>{let k=b.phone||b.name;if(!map.has(k))map.set(k,b)});let arr=[...map.values()].filter(b=>(b.name+b.phone+b.bike+b.bikeName).toLowerCase().includes(q));$("customerList").innerHTML=arr.map(b=>`<div class="listitem"><div class="row"><b>${esc(b.name)}</b><span class="muted">${esc(b.phone)}</span></div><div class="muted" style="margin-top:5px">${esc(b.bike)} · ${esc(b.bikeName||b.model||"")}</div><div class="row" style="margin-top:8px"><span class="muted">Last visit: ${esc(b.date)}</span><button class="secondary" onclick="showTab('new');$('custName').value='${esc(b.name)}';$('custPhone').value='${esc(b.phone)}';$('bikeNo').value='${esc(b.bike)}';$('bikeName').value='${esc(b.bikeName||'')}';$('bikeModel').value='${esc(b.model||'')}'">New Bill</button></div></div>`).join("")||'<p class="muted">No customer records yet. Customer details appear here after saving a bill.</p>'}
+function addPartRow(name="",price="",qty=1){let d=document.createElement("div");d.className="partrow";d.innerHTML=`<input class="pname" list="partOptions" placeholder="Part name" value="${esc(name)}"><input class="pqty" type="number" min="1" value="${qty}" aria-label="Quantity"><input class="pprice" type="number" min="0" placeholder="Rate ₹" value="${price}" aria-label="Rate"><button class="danger" aria-label="Remove part" onclick="this.parentElement.remove();calc()">×</button>`;$("partRows").append(d);d.querySelectorAll("input").forEach(x=>x.oninput=calc);renderPartOptions();calc()}
+function renderPartOptions(){let q=$("partSearch").value.toLowerCase();let list=[...DEFAULT_PARTS,...db.parts.map(p=>p.name)].filter(x=>x.toLowerCase().includes(q));let dl=document.getElementById("partOptions");if(!dl){dl=document.createElement("datalist");dl.id="partOptions";document.body.append(dl)}dl.innerHTML=list.map(x=>`<option value="${esc(x)}">`).join("")}
+function savePart(){let n=$("newPartName").value.trim();if(!n)return alert("Please enter a part name.");if(!db.parts.some(p=>p.name.toLowerCase()===n.toLowerCase()))db.parts.push({name:n,note:$("newPartNote").value});persist();$("newPartName").value="";$("newPartNote").value="";renderParts();renderPartOptions()}
+function renderParts(){$("partsList").innerHTML=[...DEFAULT_PARTS,...db.parts.map(p=>p.name)].map(n=>`<div class="listitem">${esc(n)}</div>`).join("")}
+function calc(){let sub=[...document.querySelectorAll(".partrow")].reduce((sum,r)=>sum+(Number(r.querySelector(".pqty").value)||0)*(Number(r.querySelector(".pprice").value)||0),0);let labour=Number($("labour").value)||0,base=sub+labour,d=Number($("discount").value)||0,off=$("discountType").value==="pct"?base*d/100:d;let total=Math.max(0,base-off),paid=Number($("paid").value)||0;$("grandTotal").textContent=money(total);$("paymentStatus").value=total>0&&paid>=total?"Paid":paid>0?"Partial":"Unpaid";return {sub,labour,discount:off,total,paid}}
+["labour","discount","discountType","paid"].forEach(id=>$(id).addEventListener("input",calc));
+function saveBill(){let name=$("custName").value.trim(),phone=$("custPhone").value.trim(),bike=$("bikeNo").value.trim();if(!name||!phone||!bike)return alert("Customer name, mobile number and registration number are required.");let c=calc(),items=[...document.querySelectorAll(".partrow")].map(r=>({name:r.querySelector(".pname").value,qty:Number(r.querySelector(".pqty").value)||1,price:Number(r.querySelector(".pprice").value)||0})).filter(x=>x.name);let bill={id:"GK-"+Date.now(),date:$("billDate").value,name,phone,model:$("bikeModel").value,bikeName:$("bikeName").value,bikeColor:$("bikeColor").value,bike,odo:$("odo").value,checks:[...document.querySelectorAll("#checks input:checked")].map(x=>x.value),items,labour:c.labour,partsSubtotal:c.sub,subtotal:c.sub+c.labour,discount:c.discount,total:c.total,paid:c.paid,balance:Math.max(0,c.total-c.paid),status:c.paid>=c.total?"Paid":c.paid>0?"Partial":"Unpaid",nextDate:$("nextDate").value,nextKm:$("nextKm").value,notes:$("notes").value};db.bills.unshift(bill);persist();renderHome();showBill(bill);alert("Invoice saved. Select Create PDF & Share to send it to the customer.");}
+function formatInvoiceDate(value){if(!value)return "";const p=String(value).split("-");return p.length===3?`${p[2]}/${p[1]}/${p[0]}`:String(value)}
+function amountInWords(value){const n=Math.floor(Number(value)||0),paise=Math.round(((Number(value)||0)-n)*100);const a=["","One","Two","Three","Four","Five","Six","Seven","Eight","Nine","Ten","Eleven","Twelve","Thirteen","Fourteen","Fifteen","Sixteen","Seventeen","Eighteen","Nineteen"],t=["","","Twenty","Thirty","Forty","Fifty","Sixty","Seventy","Eighty","Ninety"];function under100(x){return x<20?a[x]:t[Math.floor(x/10)]+(x%10?" "+a[x%10]:"")}function under1000(x){return (x>=100?a[Math.floor(x/100)]+" Hundred ":"")+under100(x%100)}function words(x){if(x===0)return "Zero";let out=[],crore=Math.floor(x/10000000);x%=10000000;let lakh=Math.floor(x/100000);x%=100000;let thousand=Math.floor(x/1000);x%=1000;if(crore)out.push(under1000(crore)+" Crore");if(lakh)out.push(under1000(lakh)+" Lakh");if(thousand)out.push(under1000(thousand)+" Thousand");if(x)out.push(under1000(x));return out.join(" ")}return "Rupees "+words(n)+(paise?" and "+under100(paise)+" Paise":"")+" Only"}
+function showBill(b){showTab("new");const settings=getSettings(),garageName=settings.garageName||"Gurukrupa Auto Garage",address=settings.garageAddress||"Shop No. 6, Opposite BRTS, Near White House Society, SMC Community Hall, Valabhachariya Road, Hirabag, Surat, Gujarat, India",phone=settings.garagePhone||"",email=settings.garageEmail||"gurukrupaauto026@gmail.com",instagram=settings.garageInstagram||"",logo=settings.garageLogo||"";const rows=(b.items||[]).map((i,index)=>`<tr><td>${index+1}</td><td>${esc(i.name)}</td><td>${i.qty}</td><td>${money(i.price)}</td><td>—</td><td>${money(i.qty*i.price)}</td></tr>`).join("");const partsSubtotal=(b.items||[]).reduce((sum,i)=>sum+(Number(i.qty)||0)*(Number(i.price)||0),0);const checked=(b.checks||[]).map(x=>`<div class="invoice-check"><span class="invoice-check-mark">✓</span><span>${esc(x)}</span></div>`).join("");const checksBlock=checked?`<div class="invoice-subhead">Inspection Checklist — Items Checked OK</div><div class="invoice-checks">${checked}</div>`:"";const invoice=`<div class="invoice-shell"><div class="invoice-top"><div class="invoice-brand">${logo?`<img class="invoice-logo-img" src="${logo}" alt="Garage Logo">`:`<div class="invoice-logo">G</div>`}<div><div class="invoice-brand-name">${esc(garageName)}</div><div class="invoice-meta">${esc(address)}</div><div class="invoice-meta">${phone?"Phone: "+esc(phone)+" · ":""}Email: ${esc(email)}</div>${instagram?`<div class="invoice-meta">Instagram: ${esc(instagram)}</div>`:""}</div></div><div class="invoice-title"><h2>INVOICE</h2><div class="invoice-number">${esc(b.id)}</div><div class="invoice-meta">${formatInvoiceDate(b.date)}</div><span class="invoice-status ${b.status.toLowerCase()}">${esc(b.status)}</span></div></div>
+<div class="invoice-info-grid"><div class="invoice-info-card"><div class="invoice-section-label">Bill To</div><div class="invoice-info-line"><span>Customer</span><b>${esc(b.name)}</b></div><div class="invoice-info-line"><span>Mobile</span><b>${esc(b.phone)}</b></div></div><div class="invoice-info-card"><div class="invoice-section-label">Vehicle Details</div><div class="invoice-info-line"><span>Reg. Number</span><b>${esc(b.bike)}</b></div><div class="invoice-info-line"><span>Bike Model</span><b>${esc(b.model||b.bikeName||"—")}</b></div><div class="invoice-info-line"><span>Bike Name</span><b>${esc(b.bikeName||"—")}</b></div><div class="invoice-info-line"><span>Color / Odometer</span><b>${esc(b.bikeColor||"—")} · ${b.odo?esc(b.odo)+" km":"—"}</b></div></div></div>
+<div class="invoice-subhead">Parts & Services</div><table class="invoice-table"><thead><tr><th>#</th><th>Description</th><th>Qty</th><th>Rate</th><th>GST</th><th>Amount</th></tr></thead><tbody>${rows||'<tr><td colspan="6" style="text-align:center;color:#8993a1;padding:15px">No spare parts added</td></tr>'}</tbody><tfoot><tr><td colspan="5" style="text-align:right">Parts Subtotal</td><td style="text-align:right">${money(partsSubtotal)}</td></tr></tfoot></table>
+<div class="invoice-summary-wrap"><div class="invoice-summary"><div class="invoice-summary-row"><span>Parts Subtotal</span><b>${money(partsSubtotal)}</b></div><div class="invoice-summary-row"><span>Labour Charge</span><b>${money(b.labour)}</b></div><div class="invoice-summary-row"><span>Discount</span><b>− ${money(b.discount)}</b></div><div class="invoice-summary-row"><span>Subtotal</span><b>${money(b.subtotal)}</b></div><div class="invoice-summary-row grand"><span>Grand Total</span><b>${money(b.total)}</b></div></div></div>
+<div class="invoice-words"><b>Amount in Words</b> &nbsp; ${amountInWords(b.total)}</div><div class="invoice-payment-grid"><div class="invoice-payment"><small>Amount Paid</small><b>${money(b.paid)}</b></div><div class="invoice-payment due"><small>Balance Due</small><b>${money(b.balance)}</b></div></div>${checksBlock}${b.notes?`<div class="invoice-notes"><b>Repair Details / Notes</b><br>${esc(b.notes)}</div>`:""}<div class="invoice-terms"><b>Terms & Conditions</b><br>Thank you for your business. Payment is due upon receipt unless otherwise agreed. GST is not calculated in this invoice.</div><div class="invoice-thanks">Thank you for your business!<small>${phone?"Call: "+esc(phone):esc(garageName)}</small></div></div><div class="invoice-actions noprint"><button class="primary" onclick="shareBill('${b.id}')">Create PDF & Share</button><button class="secondary" onclick="window.print()">Print / Save PDF</button></div>`;$("billPrint").style.display="block";$("billPrint").innerHTML=invoice;$("billPrint").scrollIntoView({behavior:"smooth"})}
+async function shareBill(id){const b=db.bills.find(x=>x.id===id);if(!b)return;const msg=`Hello ${b.name}, please find your invoice ${b.id} from Gurukrupa Auto Garage. Total: ${money(b.total)}. Thank you for your business.`,node=$("billPrint").querySelector(".invoice-shell"),filename=`Gurukrupa-Invoice-${b.id}.pdf`;try{if(!node)throw new Error("Please open the invoice first.");if(window.AndroidShare&&window.AndroidShare.createPdf){const styles=[...document.querySelectorAll("style")].map(x=>x.outerHTML).join("\n");const html=`<!doctype html><html><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">${styles}<style>html,body{margin:0;padding:0;background:#fff!important}.invoice-shell{display:block!important;max-width:none!important;width:100%!important;box-shadow:none!important;border:0!important;border-radius:0!important}.invoice-actions{display:none!important}</style></head><body>${node.outerHTML}</body></html>`;window.AndroidShare.createPdf(html,filename,msg);return}if(typeof html2pdf==="undefined")throw new Error("PDF generator is not loaded. Please connect to the internet and try again.");const oldWidth=node.style.width,oldMaxWidth=node.style.maxWidth;node.style.width="720px";node.style.maxWidth="720px";await new Promise(resolve=>requestAnimationFrame(()=>requestAnimationFrame(resolve)));const pdf=await html2pdf().set({margin:[8,8,8,8],filename,image:{type:"jpeg",quality:.98},html2canvas:{scale:2,useCORS:true,backgroundColor:"#ffffff",logging:false,windowWidth:760},jsPDF:{unit:"mm",format:"a4",orientation:"portrait"},pagebreak:{mode:["avoid-all","css"]}}).from(node).toPdf().get("pdf");node.style.width=oldWidth;node.style.maxWidth=oldMaxWidth;const blob=pdf.output("blob"),file=new File([blob],filename,{type:"application/pdf"});if(navigator.canShare&&navigator.canShare({files:[file]})){await navigator.share({files:[file],title:"Gurukrupa Auto Garage Invoice",text:msg});return}const a=document.createElement("a");a.href=URL.createObjectURL(blob);a.download=filename;a.click();setTimeout(()=>URL.revokeObjectURL(a.href),3000)}catch(e){alert("Unable to create the PDF. Details: "+e.message)}}
+function renderHistory(){let q=$("historySearch").value.toLowerCase();$("historyList").innerHTML=db.bills.filter(b=>(b.name+b.phone+b.bike+b.id).toLowerCase().includes(q)).map(b=>`<div class="listitem"><div class="row"><b>${esc(b.name)} · ${esc(b.bike)}</b><span class="pill">${b.status}</span></div><div class="muted">${esc(b.date)} · ${esc(b.id)} · ${money(b.total)} · Balance ${money(b.balance)}</div><div class="row" style="margin-top:8px"><button class="secondary" onclick="showBill(db.bills.find(x=>x.id==='${b.id}'))">View Invoice / PDF</button><button class="secondary" onclick="shareBill('${b.id}')">Share PDF</button></div></div>`).join("")||'<p class="muted">No invoices found.</p>'}
+function renderReminders(){$("reminderList").innerHTML=db.bills.filter(b=>b.nextDate||b.nextKm).map(b=>`<div class="listitem"><b>${esc(b.name)} · ${esc(b.bike)}</b><div class="muted">Next service date: ${esc(b.nextDate||"Not set")} · Next KM: ${esc(b.nextKm||"Not set")}</div></div>`).join("")||'<p class="muted">No service reminders have been added.</p>'}
+function renderReport(){let m=$("reportMonth").value;let arr=db.bills.filter(b=>b.date.startsWith(m));let sum=k=>arr.reduce((s,b)=>s+(Number(b[k])||0),0);$("reportData").innerHTML=`<div class="grid three"><div class="card">Invoices: <b>${arr.length}</b></div><div class="card">Total Billed: <b>${money(sum("total"))}</b></div><div class="card">Amount Received: <b>${money(sum("paid"))}</b></div><div class="card">Outstanding: <b>${money(sum("balance"))}</b></div><div class="card">Discount: <b>${money(sum("discount"))}</b></div></div>`}
+function enableNotifications(){if(!("Notification" in window))return alert("Notifications are not available in this app view.");Notification.requestPermission().then(x=>alert("Notification permission: "+x+". Scheduled background reminders are not enabled in this starter build."))}
+function clearForm(){if(confirm("Clear this invoice form?"))location.reload()}
+function getSettings(){return JSON.parse(localStorage.getItem("gkag_settings")||"{}")}
+let pendingGarageLogo=null;
+function previewGarageLogo(event){const file=event.target.files&&event.target.files[0];if(!file)return;if(!file.type.startsWith("image/")){alert("Please choose an image file.");event.target.value="";return}if(file.size>3*1024*1024){alert("Please choose a logo smaller than 3 MB.");event.target.value="";return}const reader=new FileReader();reader.onload=()=>{const img=new Image();img.onload=()=>{const canvas=document.createElement("canvas"),max=600,scale=Math.min(1,max/Math.max(img.width,img.height));canvas.width=Math.round(img.width*scale);canvas.height=Math.round(img.height*scale);canvas.getContext("2d").drawImage(img,0,0,canvas.width,canvas.height);pendingGarageLogo=canvas.toDataURL("image/jpeg",.82);const preview=$("garageLogoPreview");preview.src=pendingGarageLogo;preview.style.display="block"};img.src=reader.result};reader.readAsDataURL(file)}
+function removeGarageLogo(){pendingGarageLogo="";const preview=$("garageLogoPreview");preview.removeAttribute("src");preview.style.display="none";$("garageLogoFile").value=""}
+function saveSettings(){let s=getSettings();["garageName","garagePhone","garageEmail","garageInstagram","garageAddress"].forEach(k=>s[k]=$(k).value.trim());if(pendingGarageLogo!==null)s.garageLogo=pendingGarageLogo;localStorage.setItem("gkag_settings",JSON.stringify(s));pendingGarageLogo=null;alert("Garage settings saved. New invoices and PDFs will use these details.")}
+function loadSettings(){let s=getSettings(),gujarati=/[\u0A80-\u0AFF]/;if(s.garageName&&gujarati.test(s.garageName))s.garageName="Gurukrupa Auto Garage";if(s.garageAddress&&gujarati.test(s.garageAddress))s.garageAddress="Shop No. 6, Opposite BRTS, Near White House Society, SMC Community Hall, Valabhachariya Road, Hirabag, Surat, Gujarat, India";["garageName","garagePhone","garageEmail","garageInstagram","garageAddress"].forEach(k=>{if($(k)&&s[k]!==undefined)$(k).value=s[k]});if(!s.garageName)$("garageName").value="Gurukrupa Auto Garage";if(!s.garageAddress)$("garageAddress").value="Shop No. 6, Opposite BRTS, Near White House Society, SMC Community Hall, Valabhachariya Road, Hirabag, Surat, Gujarat, India";if(s.garageLogo){$("garageLogoPreview").src=s.garageLogo;$("garageLogoPreview").style.display="block"}}
+function esc(s){return String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]))}
+init();
+</script>
+</body></html>
